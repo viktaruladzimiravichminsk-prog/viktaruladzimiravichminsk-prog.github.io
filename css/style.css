@@ -164,3 +164,41 @@ main { flex: 1; }
 
 /* Фото товаров в карточках (WB, 900×1200, 3:4) */
 .card__photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; background: var(--white); border-bottom: 1px solid var(--line); }
+
+/* Линейка размеров */
+.size-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.size-chips li { background: var(--white); border: 2px solid var(--green); color: var(--green-dark); border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+.size-chips li small { font-weight: 500; font-size: 0.8rem; color: var(--muted); margin-left: 4px; }
+.prose .size-chips { margin: 4px 0 24px; }
+
+/* Таблица размеров */
+table.sizes { min-width: 640px; }
+table.sizes th, table.sizes td { padding: 12px 14px 12px 0; }
+table.sizes thead th { color: var(--green-dark); font-weight: 700; border-bottom: 2px solid var(--kraft); }
+table.sizes td:first-child { font-weight: 700; white-space: nowrap; color: var(--green-dark); }
+table.sizes tbody tr:nth-child(even) { background: rgba(255,255,255,.55); }
+
+/* Блок «для продувки (алкотестеры)» */
+.alko { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--green); border-radius: var(--radius); padding: 32px 36px; box-shadow: var(--shadow); }
+.section--beige .alko { background: var(--white); }
+.alko__icon { width: 64px; height: 64px; border-radius: 16px; background: var(--green-light); color: var(--green); display: flex; align-items: center; justify-content: center; }
+.alko__icon svg { width: 34px; height: 34px; }
+.alko h2 { margin-bottom: 10px; }
+.alko p { color: #4a4a44; max-width: 760px; }
+@media (max-width: 600px) {
+  .alko { grid-template-columns: 1fr; gap: 16px; padding: 24px 20px; }
+  .size-chips li { padding: 8px 14px; font-size: 0.98rem; }
+  table.sizes th, table.sizes td { display: table-cell; width: auto; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+}
+
+/* Таблица размеров на узких экранах: каждая строка — отдельная карточка */
+@media (max-width: 700px) {
+  table.sizes { min-width: 0; display: block; }
+  table.sizes thead { display: none; }
+  table.sizes tbody { display: block; }
+  table.sizes tbody tr { display: block; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; }
+  table.sizes tbody tr:nth-child(even) { background: var(--white); }
+  table.sizes tbody td { display: grid; grid-template-columns: 120px 1fr; gap: 10px; width: auto; padding: 5px 0; border-bottom: 0; white-space: normal; }
+  table.sizes tbody td::before { content: attr(data-label); color: var(--muted); font-weight: 500; font-size: 0.88rem; }
+  table.sizes tbody td:first-child { font-size: 1.1rem; }
+}
